@@ -1,0 +1,13 @@
+# Minimal Jekyll config for GitHub Pages.
+#
+# `theme` picks a built-in supported theme that's free and renders
+# markdown into a clean styled page. `cayman` is a good default for
+# a single-page document like this — no nav, just centered content.
+#
+# After pushing this repo to GitHub, enable Pages via:
+#   Settings → Pages → Source: Deploy from a branch → main, root
+# GitHub builds the page in ~30s and the URL appears at the top of
+# the Pages settings panel.
+title: Sajilo Privacy Policy
+description: How Sajilo Nepali Keyboard handles your data (it doesn't).
+theme: jekyll-theme-cayman
