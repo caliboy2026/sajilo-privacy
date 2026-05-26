@@ -1,54 +1,53 @@
-# Sajilo Privacy Policy — hosting
+# Sajilo · Roman to Nepali — Privacy Policy
 
-This repo exists for one reason: Play Store requires every app to
-declare a privacy-policy URL on a public website. Sajilo's policy is
-`index.md` here; GitHub Pages renders it to a public URL.
+The single canonical privacy-policy document for two applications that
+share an engine and an authorship team:
 
-## How to publish
+| Platform | App name | Identifier |
+|---|---|---|
+| Android | Sajilo | `com.sajilo.keyboard` |
+| iOS | Roman to Nepali | `com.romantonepali.app` (host) + `com.romantonepali.core` (keyboard extension) |
 
-1. Create a new public repo on GitHub. Suggested name: **`sajilo-privacy`**.
-   Don't initialise with README/license — we already have `README.md`.
+Both applications run entirely on-device, collect no personal data,
+and require no internet connection. The policy lives in `index.md` and
+is published via GitHub Pages at:
 
-2. From this folder, push:
+**<https://caliboy2026.github.io/sajilo-privacy/>**
 
-   ```bash
-   cd /Users/evanjay/Downloads/sajilo-privacy
-   git init
-   git add .
-   git commit -m "Initial: Sajilo privacy policy"
-   git branch -M main
-   git remote add origin git@github.com:YOUR_USERNAME/sajilo-privacy.git
-   git push -u origin main
-   ```
+The Pages URL is what is submitted to the Google Play Console and the
+Apple App Store Connect listings.
 
-   (Swap `git@github.com:...` for the HTTPS URL if you don't have SSH
-   keys set up.)
+## Updating the policy
 
-3. On GitHub, open the repo's **Settings → Pages** and set:
-   - **Source**: `Deploy from a branch`
-   - **Branch**: `main` / `(root)`
-   - Save.
+```bash
+# edit the policy
+$EDITOR index.md
 
-4. Wait ~30 seconds. GitHub builds the page; the URL shows up at the top
-   of the Pages settings panel and looks like:
+# update the "Last updated" date in the front matter
 
-   ```
-   https://YOUR_USERNAME.github.io/sajilo-privacy/
-   ```
+git add index.md
+git commit -m "policy: <one-line summary of the change>"
+git push
+```
 
-5. **Copy that URL** and paste it into:
-   - Google Play Console → App content → Privacy policy
-   - `nepali-ime-android/sajilo-play-store/01-store-listing.md` (replace
-     the `[TBD — see 02-privacy-policy.md ...]` placeholder)
+GitHub Pages re-deploys in ~30 seconds. The URL stays the same so
+neither store listing needs to be updated.
 
-That's it. No build pipeline, no domain, no maintenance — GitHub
-re-renders the page whenever you push.
+Material changes (i.e. anything that changes what the applications
+actually do with data) should also be flagged via the in-app "Privacy
+policy" view in the next app release.
 
-## Updating the policy later
+## Why a dedicated repo
 
-Edit `index.md`, commit, push. GitHub Pages re-deploys in seconds. The
-URL stays the same.
+App stores require a public, stable privacy-policy URL on a domain
+unrelated to dynamic application content. A small, focused repo with
+exactly one document is the lowest-overhead way to satisfy that:
 
-The in-app **Settings → Privacy policy** dialog shows an offline copy of
-this text — keep them roughly in sync, but the hosted URL is the
-canonical version Play Store points users at.
+- It is public without exposing source code.
+- It is stable across application code changes — the URL never moves.
+- It is plain Markdown, so legal review is straightforward.
+- It is hosted free of charge by GitHub Pages.
+
+If the policy ever needs to move to a custom domain (e.g.
+`privacy.sajilo.app`), the move is a single `CNAME` entry plus a one-
+line update in `_config.yml`; the document itself does not change.
